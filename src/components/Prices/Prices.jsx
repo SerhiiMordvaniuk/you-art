@@ -1,6 +1,7 @@
 import React from "react";
 import s from "./Prices.module.css";
 import { IoTimeOutline } from "react-icons/io5";
+import useDeviceType from "../../Hooks/screenwidth";
 
 // const Prices = () => {
 //   return (
@@ -49,6 +50,7 @@ import { IoTimeOutline } from "react-icons/io5";
 //   );
 // };
 const Prices = () => {
+  const deviceType = useDeviceType();
   return (
     <div className="container" id="prices">
       <div className={s.wrapper}>
@@ -110,6 +112,31 @@ const Prices = () => {
             </div>
           </div>
         </div>
+        {deviceType == "mobile" ? (
+          <div className={s.prices_wrapper}>
+            <div className={s.individual_wrapper}>
+              <p className={s.individual}>
+                Разове заняття - <span className={s.price_accent}>350 грн</span>
+              </p>
+            </div>
+            <div className={s.group_wrapper}>
+              <p p className={s.group}>
+                4 заняття - <span className={s.price_accent}>1000 грн</span>
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className={s.prices_wrapper_desc}>
+            <div className={s.individual_wrapper}>
+              <p className={s.individual}>
+                Разове заняття - <span className={s.price_accent}>350 грн</span>
+              </p>
+              <p p className={s.group}>
+                4 заняття - <span className={s.price_accent}>1000 грн</span>
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

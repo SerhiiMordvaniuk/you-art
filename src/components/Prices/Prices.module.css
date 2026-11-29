@@ -102,6 +102,29 @@
   color: #2f327d;
 }
 
+.prices_wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.individual_wrapper,
+.group_wrapper {
+  border-radius: 16px;
+  font-family: var(--second-family);
+  line-height: 160%;
+  color: #464646;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px;
+  background-color: #f48d062d;
+}
+
+.price_accent {
+  color: #2f327d;
+}
+
 @media (min-width: 768px) {
   .wrapper {
     padding-top: 60px;
@@ -146,6 +169,23 @@
   .icon,
   .saturday_icon {
     width: 36px;
+  }
+  .prices_wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .prices_wrapper_desc {
+    display: flex;
+    justify-content: center;
+  }
+  .individual_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 18px;
+    padding: 18px;
+    width: 280px;
   }
 }
 
@@ -199,5 +239,13 @@
   .icon,
   .saturday_icon {
     width: 42px;
+  }
+  .individual_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 20px;
+    padding: 20px;
+    width: 320px;
   }
 }
