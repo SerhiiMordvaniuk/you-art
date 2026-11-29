@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "motion/react";
 
 import s from "./Benefits.module.css";
 
@@ -12,6 +13,7 @@ import useDeviceType from "../../Hooks/screenwidth";
 
 const Benefits = () => {
   const device = useDeviceType();
+  const isMobile = device === "mobile";
 
   return (
     <div className="container">
@@ -23,52 +25,66 @@ const Benefits = () => {
           У своєму стилі викладання я акцентую увагу на розвитку таких якостей
           учня
         </p>
+
         <ul className={s.list}>
-          <li className={s.item}>
+          <motion.li
+            className={`${s.item} ${isMobile ? s.stickyItem : ""}`}
+            style={isMobile ? { top: "40px", zIndex: 1 } : undefined}
+          >
             <div className={s.iconbg1}>
-              <IoBook size={30} color="fff" />
+              <IoBook size={30} color="#fff" />
             </div>
             <p className={s.text}>
               Грамотна побудова <br />
               малюнка
             </p>
-          </li>
-          <li className={s.item}>
+          </motion.li>
+
+          <motion.li
+            className={`${s.item} ${isMobile ? s.stickyItem : ""}`}
+            style={isMobile ? { top: "64px", zIndex: 2 } : undefined}
+          >
             <div className={s.iconbg2}>
-              <IoIosColorPalette size={30} color="fff" />
+              <IoIosColorPalette size={30} color="#fff" />
             </div>
             <p className={s.text}>Відчуття перспективи та композиції малюнка</p>
-          </li>
-          <li className={s.item}>
+          </motion.li>
+
+          <motion.li
+            className={`${s.item} ${isMobile ? s.stickyItem : ""}`}
+            style={isMobile ? { top: "88px", zIndex: 3 } : undefined}
+          >
             <div className={s.iconbg3}>
-              <IoMdColorFill size={30} color="fff" />
+              <IoMdColorFill size={30} color="#fff" />
             </div>
             <p className={s.text}>
               Відчуття кольору та <br /> світло-тіні
             </p>
-          </li>
-          <li className={device === "mobile" ? s.hidden : s.item}>
+          </motion.li>
+
+          <li className={isMobile ? s.hidden : s.item}>
             <div className={s.iconbg1}>
-              <MdInsertPhoto size={30} color="fff" />
+              <MdInsertPhoto size={30} color="#fff" />
             </div>
             <p className={s.text}>
               Правильна анатомія в <br />
               художній фігурі
             </p>
           </li>
-          <li className={device === "mobile" ? s.hidden : s.item}>
+
+          <li className={isMobile ? s.hidden : s.item}>
             <div className={s.iconbg2}>
-              <RiBrain2Fill size={30} color="fff" />
+              <RiBrain2Fill size={30} color="#fff" />
             </div>
             <p className={s.text}>
-              {" "}
               Розвиток художнього <br />
               мислення та уяви
             </p>
           </li>
-          <li className={device === "mobile" ? s.hidden : s.item}>
+
+          <li className={isMobile ? s.hidden : s.item}>
             <div className={s.iconbg3}>
-              <RiSpeakFill size={30} color="fff" />
+              <RiSpeakFill size={30} color="#fff" />
             </div>
             <p className={s.text}>
               Комунікація та отримання задоволення від процесу
